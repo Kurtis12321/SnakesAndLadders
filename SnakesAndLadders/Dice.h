@@ -6,7 +6,7 @@
 class Dice
 {
 public:
-	Dice(int);
+	Dice(int = 6);
 	int RollDice();
 private:
 	int numSides;

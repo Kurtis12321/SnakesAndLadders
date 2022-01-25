@@ -1,7 +1,7 @@
 #include "Dice.h"
 
 //constructor
-Dice::Dice(int sides = 6)
+Dice::Dice(int sides)
 {
 	numSides = sides;
 }

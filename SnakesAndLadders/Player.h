@@ -6,7 +6,7 @@
 class Player
 {
 public:
-    Player(std::string, int);
+    Player(std::string = "Player 1", int = 0, int = 0);
 
     void setName(std::string);
     std::string getName();
@@ -17,10 +17,14 @@ public:
     void setNumMoves(int);
     int getNumMoves();
 
+    void setCurrentPos(int);
+    int getCurrentPos();
+
 private:
     std::string pName;
     int numRolled;
     int numMoves;
+    int currentPos;
 };
 
 #endif //PLAYER_H

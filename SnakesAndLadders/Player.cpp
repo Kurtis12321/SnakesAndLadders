@@ -1,10 +1,11 @@
 #include "Player.h"
 
 //default constructor
-Player::Player(std::string playerName = "Player 1", int numOfMoves = 0)
+Player::Player(std::string playerName, int numOfMoves, int pos)
 {
 	pName = playerName;
 	numMoves = numOfMoves;
+	currentPos = pos;
 }
 
 void Player::setName(std::string str)
@@ -35,4 +36,14 @@ void Player::setNumMoves(int num)
 int Player::getNumMoves()
 {
 	return numMoves;
+}
+
+void Player::setCurrentPos(int num)
+{
+	currentPos = num;
+}
+
+int Player::getCurrentPos()
+{
+	return currentPos;
 }
