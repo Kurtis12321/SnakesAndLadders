@@ -1,10 +1,9 @@
-#include <iostream>
-#include <vector>
-#include <string>
-
-#include "Dice.h"
+#include "Includes.h"
 
 using namespace std;
+//use array or something for snakes and ladders to search each move
+//board class
+//board element class
 
 int main()
 {

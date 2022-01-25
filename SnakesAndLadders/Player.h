@@ -1,0 +1,23 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
+#include "Includes.h"
+
+class Player
+{
+public:
+    Player(std::string = "Player 1", int = 0);
+    void setName(std::string);
+    std::string getName();
+    void setNumRolled(int);
+    int getNumRolled();
+    void setNumMoves(int);
+    int getNumMoves();
+
+private:
+    std::string pName;
+    int numRolled;
+    int numMoves;
+};
+
+#endif //PLAYER_H

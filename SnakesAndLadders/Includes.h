@@ -1,0 +1,13 @@
+#ifndef INCLUDES_H
+#define INCLUDES_H
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <cstdlib>
+
+#include "Dice.h"
+#include "Player.h"
+
+
+#endif //INCLUDES_H

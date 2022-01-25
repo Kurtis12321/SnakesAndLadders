@@ -1,7 +1,7 @@
 #ifndef DICE_H
 #define DICE_H
 
-#include <cstdlib>
+#include "Includes.h"
 
 class Dice
 {
