@@ -6,11 +6,14 @@
 class Player
 {
 public:
-    Player(std::string = "Player 1", int = 0);
+    Player(std::string, int);
+
     void setName(std::string);
     std::string getName();
+
     void setNumRolled(int);
     int getNumRolled();
+
     void setNumMoves(int);
     int getNumMoves();
 
