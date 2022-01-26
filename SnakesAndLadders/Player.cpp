@@ -3,47 +3,52 @@
 //default constructor
 Player::Player(std::string playerName, int numOfMoves, int pos)
 {
-	pName = playerName;
-	numMoves = numOfMoves;
-	currentPos = pos;
+	this->pName = playerName;
+	this->numMoves = numOfMoves;
+	this->currentPos = pos;
 }
 
 void Player::setName(std::string str)
 {
-	pName = str;
+	this->pName = str;
 }
 
 std::string Player::getName()
 {
-	return pName;
+	return this->pName;
 }
 
 void Player::setNumRolled(int num)
 {
-	numRolled = num;
+	this->numRolled = num;
 }
 
 int Player::getNumRolled()
 {
-	return numRolled;
+	return this->numRolled;
 }
 
 void Player::setNumMoves(int num)
 {
-	numMoves = num;
+	this->numMoves = num;
+}
+
+void Player::incNumMoves(int num)
+{
+	this->numMoves += num;
 }
 
 int Player::getNumMoves()
 {
-	return numMoves;
+	return this->numMoves;
 }
 
 void Player::setCurrentPos(int num)
 {
-	currentPos = num;
+	this->currentPos = num;
 }
 
 int Player::getCurrentPos()
 {
-	return currentPos;
+	return this->currentPos;
 }

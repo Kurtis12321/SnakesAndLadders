@@ -2,27 +2,31 @@
 
 BoardElement::BoardElement(int startPos, int endPos, int type)
 {
-	pos.start = startPos;
-	pos.end = endPos;
-	elemType = type;
+	this->pos.start = startPos;
+	this->pos.end = endPos;
+	this->elemType = type;
 }
 
 void BoardElement::setPos(Position p)
 {
-	pos = p;
+	this->pos = p;
 }
 
 Position BoardElement::getPos()
 {
-	return pos;
+	return this->pos;
 }
 
 void BoardElement::setType(int t)
 {
-	elemType = t;
+	this->elemType = t;
 }
 
-int BoardElement::getType()
+std::string BoardElement::getType()
 {
-	return elemType;
+	switch (this->elemType)
+	{
+	case 0: return "Snake";
+	case 1: return "Ladder";
+	}
 }

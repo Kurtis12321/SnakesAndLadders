@@ -3,11 +3,11 @@
 //constructor
 Dice::Dice(int sides)
 {
-	numSides = sides;
+	this->numSides = sides;
 }
 
 //Function to get a random number within the range of the dice sides
 int Dice::RollDice()
 {
-	return rand() % numSides + 1;
+	return rand() % this->numSides + 1;
 }

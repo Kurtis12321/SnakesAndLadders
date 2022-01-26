@@ -13,19 +13,13 @@ struct Position
 class BoardElement
 {
 public:
-	enum TYPE
-	{
-		SNAKE,
-		LADDER
-	};
-
 	BoardElement(int=0, int=0, int=0);
 
 	void setPos(Position);
 	Position getPos();
 
 	void setType(int);
-	int getType();
+	std::string getType();
 private:
 	Position pos;
 	int elemType;

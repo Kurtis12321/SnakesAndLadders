@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <cstdlib>
+#include <fstream>
 
 #include "Dice.h"
 #include "Player.h"

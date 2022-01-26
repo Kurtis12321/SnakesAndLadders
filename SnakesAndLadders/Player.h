@@ -15,6 +15,7 @@ public:
     int getNumRolled();
 
     void setNumMoves(int);
+    void incNumMoves(int = 1);
     int getNumMoves();
 
     void setCurrentPos(int);
