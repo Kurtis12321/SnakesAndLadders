@@ -1,23 +1,24 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-#include "Includes.h"
+#include "Player.h"
+#include "BoardElement.h"
+#include "Dice.h"
 
 class Board
 {
 public:
-	Board(int, BoardElement[], int, Player[], Dice, bool);
+	Board(int, BoardElement[], int, Player[], Dice, int, int);
 	void play();
 private:
-	bool p1Start;
+	int playerStartIndex;
+	int numOfPlayers;
 	int boardSize;
 	int bElemCount;
 	Dice die;
-	Player *players;
-	BoardElement *bElems;
+	Player* players;
+	BoardElement* bElems;
 
-	int p1Pos;
-	int p2Pos;
 	int pCounter;
 
 	void initBoard();

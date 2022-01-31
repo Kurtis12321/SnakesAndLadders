@@ -6,7 +6,7 @@
 class Player
 {
 public:
-    Player(std::string = "Player 1", int = 0, int = 0);
+    Player(std::string = "Player", int = 0, int = 0);
 
     void setName(std::string);
     std::string getName();

@@ -35,7 +35,7 @@ void Player::setNumMoves(int num)
 
 void Player::incNumMoves(int num)
 {
-	this->numMoves += num;
+	this->numMoves++;
 }
 
 int Player::getNumMoves()

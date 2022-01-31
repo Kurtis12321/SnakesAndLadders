@@ -1,57 +1,64 @@
 #include "Board.h"
 
-Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, bool p1F)
+//Constructor
+Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, int i, int numOfP)
 {
 	this->boardSize = size;
 	this->bElems = elems;
 	this->bElemCount = eCount;
 	this->players = p;
 	this->die = d;
-	this->p1Start = p1F;
+	this->pCounter = i;
+	this->numOfPlayers = numOfP;
 	initBoard();
 }
 
 //Method to initialise the board
 void Board::initBoard()
 {
-	this->p1Pos = this->players[0].getCurrentPos();
-	this->p2Pos = this->players[1].getCurrentPos();
-	this->pCounter = this->p1Start ? 0 : 1; //if p1Start then pCounter = 0 else = 1
-
-	std::vector<int> boardVec(this->boardSize);
-	std::vector<int>::iterator iter = boardVec.begin();
-
+	std::vector<int> boardVec; //vec used to store each square of the board
+	
 	//insert numbers from 1 to the size of the board into the boardVec
 	for (int i = 1; i <= this->boardSize; i++)
 	{
-		boardVec.insert(iter++, i);
+		boardVec.push_back(i); //add to back of vector
 	}
 }
 
+//Play method
+//Method that plays the game
 void Board::play()
 {
-	//check if either player has reached the final square
-	while (p1Pos != this->boardSize || p2Pos != this->boardSize)
+	//create a new player to store the player who is playing
+	//index = pCounter % numOfPlayers | e.g. if 5 turns have been taken then 5 mod 2 = player 1
+	Player p = this->players[this->pCounter % numOfPlayers];
+
+	//check if current player has reached the final square
+	while (p.getCurrentPos() != this->boardSize)
 	{
-		Player p = this->players[this->pCounter % 2];
+		//set p to the current player
+		p = this->players[this->pCounter % numOfPlayers];
 
 		int roll = this->die.RollDice(); //roll the dice
-		int newPos = p.getCurrentPos() + roll;
+		int newPos = p.getCurrentPos() + roll; //add the roll to the current pos
 
+		//set num rolled to roll
 		p.setNumRolled(roll);
 
-		std::string outStr;
-		bool onElem;
+		std::string outStr; //string used to store the result of the move
+		bool onElem = false; //bool used to check if player is on a board element
 
 		//check the roll will not take the player over highest sqaure on the board
-		if ((newPos) <= this->boardSize)
+		if (newPos <= this->boardSize)
 		{
+			//set current position & increment number of moves
 			p.setCurrentPos(newPos);
 			p.incNumMoves();
 
 			//Check if the player landed on a snake/ladder
 			for (int i = 0; i < this->bElemCount; i++)
 			{
+				//if the player landed on the start position of an element then move them to the end
 				if (newPos == this->bElems[i].getPos().start)
 				{
 					onElement(bElems[i], p, outStr);
@@ -59,6 +66,7 @@ void Board::play()
 				}
 			}
 
+			//player did not land on an element
 			if (!onElem)
 			{
 				outStr = p.getName() + " rolled a " + std::to_string(p.getNumRolled()) + " and moves to sqaure " + std::to_string(p.getCurrentPos());
@@ -69,29 +77,38 @@ void Board::play()
 			outStr = p.getName() + " rolled a " + std::to_string(p.getNumRolled()) + " so stays on sqaure " + std::to_string(p.getCurrentPos());
 		}
 
-		std::cout << outStr << std::endl;
-		this->pCounter++;
+		//set the player in the array to modified player
+		this->players[this->pCounter % numOfPlayers] = p;
+
+		std::cout << outStr << std::endl; //output the result of the move
+		this->pCounter++; //increment the player counter
 	}
 
-	std::string winStr = this->players[this->pCounter % 2].getName() + " IS THE WINNER!";
-	saveToFile();
+	saveToFile(); //save the winner and num of moves to a file.
 
-	std::cout << "";
+	//create a string with the winner and output
+	std::string winStr = this->players[this->pCounter % this->numOfPlayers].getName() + " IS THE WINNER!";
+	std::cout << winStr;
 }
 
+//Method to move a player if they landed on an element
 void Board::onElement(BoardElement bElem, Player &p, std::string &outStr)
 {
-	std::string elemType = bElem.getType();
-	Position pos = bElem.getPos();
+	std::string elemType = bElem.getType(); //get the type of element landed on (snake/ladder)
+	Position pos = bElem.getPos(); //get the position of the element
 
-	p.setCurrentPos(pos.end);
+	p.setCurrentPos(pos.end); //set the position of the player to the end position of the element
 
 	outStr = p.getName() + " landed on a " + elemType + "(" + std::to_string(pos.start) + ")" + " and moves to sqaure " + std::to_string(pos.end);
 }
 
+//Method to save the winner of the game to a file
 void Board::saveToFile()
 {
-	Player p = this->players[this->pCounter % 2];
+	//get the last player to play
+	Player p = this->players[this->pCounter % this->numOfPlayers];
+
+	//add the winners name and number of moves to a file.
 	std::ofstream outFile;
 	outFile.open("Winner.txt");
 	outFile << p.getName() << " won the game in " << p.getNumMoves() << " moves!";
