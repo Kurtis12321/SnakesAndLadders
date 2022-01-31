@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "BoardElement.h"
 #include "Dice.h"
+#include "console.h"
 
 class Board
 {
@@ -19,11 +20,14 @@ private:
 	Player* players;
 	BoardElement* bElems;
 
-	int pCounter;
+	std::vector<int> boardVec; //vec used to store each square of the board
+
+	int pCounter; //used to determine which players turn it is
 
 	void initBoard();
 	void onElement(BoardElement, Player&, std::string&);
 	void saveToFile();
+	void displayBoard();
 };
 
 #endif //BOARD_H

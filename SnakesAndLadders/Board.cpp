@@ -15,9 +15,7 @@ Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, int
 
 //Method to initialise the board
 void Board::initBoard()
-{
-	std::vector<int> boardVec; //vec used to store each square of the board
-	
+{	
 	//insert numbers from 1 to the size of the board into the boardVec
 	for (int i = 1; i <= this->boardSize; i++)
 	{
@@ -80,8 +78,17 @@ void Board::play()
 		//set the player in the array to modified player
 		this->players[this->pCounter % numOfPlayers] = p;
 
+		displayBoard();
+
 		std::cout << outStr << std::endl; //output the result of the move
-		this->pCounter++; //increment the player counter
+
+		if (newPos != 25)
+		{
+			this->pCounter++; //increment the player counter
+
+			//pause the game
+			Console::pause(this->players[this->pCounter % numOfPlayers].getName() + "'s turn. Press any key to roll the dice.");
+		}
 	}
 
 	saveToFile(); //save the winner and num of moves to a file.
@@ -115,3 +122,18 @@ void Board::saveToFile()
 	outFile.close();
 }
 
+//Method to display the board and all elements on it
+void Board::displayBoard()
+{
+	Console::clear();
+	int vecCount = 0;
+	for (int i = 0; i < 5; i++)
+	{
+		Console::setCursorPosition(5 - i, 2);
+		for (int j = 0; j < 5; j++)
+		{
+			std::cout << this->boardVec[vecCount++] << " ";
+		}
+	}
+	Console::setCursorPosition(7, 0);
+}

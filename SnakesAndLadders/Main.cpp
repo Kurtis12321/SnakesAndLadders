@@ -18,7 +18,7 @@ int main()
 	const int BOARD_SIZE = 25;
 	const int NUM_OF_ELEMENTS = 6;
 	const int DICE_SIDES = 6;
-	const int NUM_OF_PLAYERS = 3;
+	const int NUM_OF_PLAYERS = 2;
 
 	Console::setWindowTitle(WINDOW_TITLE); //set the window title
 	Console::setWindowSize(WINDOW_HEIGHT, WINDOW_WIDTH); //set the size of the console window
