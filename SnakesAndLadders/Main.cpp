@@ -11,8 +11,8 @@ int main()
 	//generate random seed for dice
 	srand(static_cast<unsigned int>(time(0)));
 
-	const int WINDOW_HEIGHT = 900;
-	const int WINDOW_WIDTH = 1200;
+	const int WINDOW_HEIGHT = 800;
+	const int WINDOW_WIDTH = 1280;
 	const std::string WINDOW_TITLE = "Snakes & Ladders";
 
 	const int BOARD_SIZE = 25;
@@ -53,8 +53,6 @@ int main()
 	//output who goes first
 	std::cout << players[highestPIndex].getName() << " goes first." << std::endl;
 
-	Console::pause("Press any key to roll the dice."); //wait for user input
-
 	BoardElement bElements[NUM_OF_ELEMENTS]; //create array of elements
 
 	//initialise board elements
@@ -66,6 +64,9 @@ int main()
 	//create board
 	Board board(BOARD_SIZE, bElements, NUM_OF_ELEMENTS, players, die, highestPIndex, NUM_OF_PLAYERS);
 	board.init(); // initialise the board
+
+	Console::pause("Press any key to roll the dice."); //wait for user input
+
 	board.play(); // play the game
 
 	return 0;

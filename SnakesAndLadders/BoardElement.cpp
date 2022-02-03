@@ -9,11 +9,16 @@ BoardElement::BoardElement(int startPos, int endPos, int type)
 
 void BoardElement::init(int bSize)
 {
-	//get random start pos : max = bsize - 1(not last sqaure)
-	//min = bsize - 5 (not the last row)
-	this->pos.start = Dice::GetRandomNum(bSize - 1, bSize - 5);
-	//get random end pos : max = bsize - 1(not last sqaure)
-	this->pos.end = Dice::GetRandomNum(bSize - 1);
+	//do while (get a random number for each pos - if they are the same get new ones.
+	do
+	{
+		//get random start pos : max = bsize - 1(not last sqaure)
+		this->pos.start = Dice::GetRandomNum(bSize - 1);
+		//get random end pos : max = bsize - 2(not last 2 sqaures)
+		//min = not the first few sqaures
+		this->pos.end = Dice::GetRandomNum(bSize - 2, 3);
+	} while (this->pos.start == this->pos.end);
+
 
 	//decide if this element is a snake or ladder
 	if (this->pos.start > this->pos.end)
