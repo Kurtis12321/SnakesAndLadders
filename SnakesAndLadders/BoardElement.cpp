@@ -22,6 +22,7 @@ void BoardElement::setType(int t)
 	this->elemType = t;
 }
 
+//Function to return the type of element as a string
 std::string BoardElement::getType()
 {
 	switch (this->elemType)
@@ -29,4 +30,10 @@ std::string BoardElement::getType()
 	case 0: return "Snake";
 	case 1: return "Ladder";
 	}
+}
+
+//Function to return the type of element as an integer
+int BoardElement::getNumType()
+{
+	return this->elemType;
 }

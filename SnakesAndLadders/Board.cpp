@@ -1,6 +1,8 @@
 #include "Board.h"
 
 //Constructor
+//Args :: size = Board Size :: elems[] = array of elements :: eCout = num of elems :: p[] = array of players
+// d = dice object :: i = highest player index :: numOfP = num of players
 Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, int i, int numOfP)
 {
 	this->boardSize = size;
@@ -15,13 +17,43 @@ Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, int
 
 //Method to initialise the board
 void Board::initBoard()
-{
-	std::vector<int> boardVec; //vec used to store each square of the board
-	
+{	
 	//insert numbers from 1 to the size of the board into the boardVec
 	for (int i = 1; i <= this->boardSize; i++)
 	{
-		boardVec.push_back(i); //add to back of vector
+		bool snake = false;
+		bool ladder = false;
+		
+		for (int j = 0; j < this->bElemCount; j++)
+		{
+			if (i == (this->bElems[j].getPos().start) || i == (this->bElems[j].getPos().end)) //index == start/end pos
+			{
+				switch (this->bElems[j].getNumType())
+				{
+				case 0: //snake
+					snake = true;
+					break;
+				case 1: //ladder
+					ladder = true;
+					break;
+				}
+			}
+		}
+
+		//check if the sqaure was a snake/ladder
+		if (snake)
+		{
+			this->boardVec.push_back(-1); //snake = -1
+		}
+		else if (ladder)
+		{
+			this->boardVec.push_back(-2); //ladder = -2
+		}
+		else
+		{
+			this->boardVec.push_back(i); //add to back of vector
+		}
+
 	}
 }
 
@@ -31,7 +63,7 @@ void Board::play()
 {
 	//create a new player to store the player who is playing
 	//index = pCounter % numOfPlayers | e.g. if 5 turns have been taken then 5 mod 2 = player 1
-	Player p = this->players[this->pCounter % numOfPlayers];
+	Player p = this->players[this->pCounter % this->numOfPlayers];
 
 	//check if current player has reached the final square
 	while (p.getCurrentPos() != this->boardSize)
@@ -80,8 +112,17 @@ void Board::play()
 		//set the player in the array to modified player
 		this->players[this->pCounter % numOfPlayers] = p;
 
+		displayBoard(); //display the board on screen
+
 		std::cout << outStr << std::endl; //output the result of the move
-		this->pCounter++; //increment the player counter
+
+		if (newPos != 25)
+		{
+			this->pCounter++; //increment the player counter
+
+			//pause the game
+			Console::pause(this->players[this->pCounter % numOfPlayers].getName() + "'s turn. Press any key to roll the dice.");
+		}
 	}
 
 	saveToFile(); //save the winner and num of moves to a file.
@@ -91,7 +132,7 @@ void Board::play()
 	std::cout << winStr;
 }
 
-//Method to move a player if they landed on an element
+//Method to move a player if they landed on an element (snake/ladder)
 void Board::onElement(BoardElement bElem, Player &p, std::string &outStr)
 {
 	std::string elemType = bElem.getType(); //get the type of element landed on (snake/ladder)
@@ -115,3 +156,135 @@ void Board::saveToFile()
 	outFile.close();
 }
 
+//Method to display the board and all elements on it
+void Board::displayBoard()
+{
+	Console::clear(); //clear the screen
+	
+	std::vector<std::string> pPositions; //player positions
+	std::vector<std::string> sPositions; //snake positions
+	std::vector<std::string> lPositions; //ladder positions
+
+	getPositions(pPositions, sPositions, lPositions);
+
+	//output snake positions
+	Console::setColour(Console::YELLOW);
+	std::cout << "Snakes:  ";
+	for (int i = 0; i < sPositions.size(); i++)
+	{
+		std::cout << sPositions[i] << "  |  ";
+	}
+	std::cout << std::endl;
+
+	//output ladder positions
+	Console::setColour(Console::AQUA);
+	std::cout << "Ladders: ";
+	for (int i = 0; i < lPositions.size(); i++)
+	{
+		std::cout << lPositions[i] << "  |  ";
+	}
+	std::cout << std::endl;
+
+	//output player positions
+	Console::setColour(Console::RED);
+	std::cout << "Players: ";
+	for (int i = 0; i < pPositions.size(); i++)
+	{
+		std::cout << pPositions[i] << "  |  ";
+	}
+	std::cout << std::endl;
+
+	//reset the font colour
+	Console::setColour(Console::WHITE);
+
+	int numRows = 5;
+	int numCols = 5;
+	int num = 0;
+
+	int y = Console::getCursorPosition().Y;
+
+	//output game board
+	for (int i = 0; i < numRows; i++) //vertical loop
+	{
+		//set cursor pos to bottom of board and go up each time
+		Console::setCursorPosition((y + numRows) - i, 2);
+
+		for (int j = 0; j < numCols; j++) //horizontal loop
+		{
+			bool elem = false; //used to check if num is an element
+
+			switch (this->boardVec[num])
+			{
+			case -1:
+				Console::setColour(Console::YELLOW);
+				elem = true;
+				break;
+			case -2:
+				Console::setColour(Console::AQUA);
+				elem = true;
+				break;
+			}
+
+			//check if the number is a player postion
+			for (int k = 0; k < this->numOfPlayers; k++)
+			{
+				if (this->boardVec[num] == this->players[k].getCurrentPos())
+				{
+					Console::setColour(Console::RED); //set the number to red
+				}
+			}
+
+			if (num < 10) //if less than 10 then use 2 spaces for formatting
+			{
+				if (elem) //check if its an element
+				{
+					std::cout << (num) + 1 << "  "; //use num as the position in the vec will be negative
+				}
+				else
+				{
+					std::cout << this->boardVec[num] << "  ";
+				}
+			}
+			else
+			{
+				if (elem)
+				{
+					std::cout << (num) + 1 << " ";
+				}
+				else
+				{
+					std::cout << this->boardVec[num] << " ";
+				}
+			}
+
+			Console::setColour(Console::WHITE);
+			num++;
+		}
+	}
+
+	Console::setCursorPosition((y + numRows) + 3, 0); //set cursor pos below the board
+}
+
+//function to get player and element positions and add them to a vector by reference
+void Board::getPositions(std::vector<std::string> &playerVec, std::vector<std::string>& snakeVec, std::vector<std::string>& ladderVec)
+{
+	//loop through each player add their name & position to playerVec
+	for (int i = 0; i < this->numOfPlayers; i++)
+	{
+		playerVec.push_back(this->players[i].getName() + " : " + std::to_string(this->players[i].getCurrentPos()));
+	}
+
+	//loop through each board element and add its position to the relevent vector
+	for (int i = 0; i < this->bElemCount; i++)
+	{
+		switch (bElems[i].getNumType())
+		{
+		case 0: //snake
+			snakeVec.push_back(std::to_string(bElems[i].getPos().start) + " - " + std::to_string(bElems[i].getPos().end));
+			break;
+		case 1: //ladder
+			ladderVec.push_back(std::to_string(bElems[i].getPos().start) + " - " + std::to_string(bElems[i].getPos().end));
+			break;
+		}
+	}
+}

@@ -18,14 +18,15 @@ int main()
 	const int BOARD_SIZE = 25;
 	const int NUM_OF_ELEMENTS = 6;
 	const int DICE_SIDES = 6;
-	const int NUM_OF_PLAYERS = 3;
+	const int NUM_OF_PLAYERS = 2;
 
 	Console::setWindowTitle(WINDOW_TITLE); //set the window title
 	Console::setWindowSize(WINDOW_HEIGHT, WINDOW_WIDTH); //set the size of the console window
 
-	Dice die(DICE_SIDES);
-	Player players[NUM_OF_PLAYERS];
+	Dice die(DICE_SIDES); //create dice object 
+	Player players[NUM_OF_PLAYERS]; //create array of players
 
+	//set each players name & roll a dice for each one to determine who goes first
 	for (int i = 0; i < NUM_OF_PLAYERS; i++)
 	{
 		std::cout << "Enter Player " << i + 1 << "'s name: ";
@@ -52,9 +53,11 @@ int main()
 	//output who goes first
 	std::cout << players[highestPIndex].getName() << " goes first." << std::endl;
 
-	BoardElement bElements[NUM_OF_ELEMENTS];
+	Console::pause("Press any key to roll the dice."); //wait for user input
 
-	//init board elements (this should probably be changed)
+	BoardElement bElements[NUM_OF_ELEMENTS]; //create array of elements
+
+	//init board elements (not a good way of doing this, needs to be changed)
 	for (int i = 0; i < NUM_OF_ELEMENTS; i++)
 	{
 		Position p;

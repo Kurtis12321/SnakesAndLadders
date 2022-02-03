@@ -22,10 +22,10 @@ public:
     int getCurrentPos();
 
 private:
-    std::string pName;
-    int numRolled;
-    int numMoves;
-    int currentPos;
+    std::string pName; //player name
+    int numRolled; //number rolled
+    int numMoves; //number of moves taken
+    int currentPos; //current position on the board
 };
 
 #endif //PLAYER_H
