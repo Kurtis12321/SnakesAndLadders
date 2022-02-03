@@ -7,6 +7,25 @@ BoardElement::BoardElement(int startPos, int endPos, int type)
 	this->elemType = type;
 }
 
+void BoardElement::init(int bSize)
+{
+	//get random start pos : max = bsize - 1(not last sqaure)
+	//min = bsize - 5 (not the last row)
+	this->pos.start = Dice::GetRandomNum(bSize - 1, bSize - 5);
+	//get random end pos : max = bsize - 1(not last sqaure)
+	this->pos.end = Dice::GetRandomNum(bSize - 1);
+
+	//decide if this element is a snake or ladder
+	if (this->pos.start > this->pos.end)
+	{
+		this->elemType = 0; //snake
+	}
+	else
+	{
+		this->elemType = 1; //ladder
+	}
+}
+
 void BoardElement::setPos(Position p)
 {
 	this->pos = p;

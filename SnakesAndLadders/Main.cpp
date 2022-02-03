@@ -57,26 +57,15 @@ int main()
 
 	BoardElement bElements[NUM_OF_ELEMENTS]; //create array of elements
 
-	//init board elements (not a good way of doing this, needs to be changed)
+	//initialise board elements
 	for (int i = 0; i < NUM_OF_ELEMENTS; i++)
 	{
-		Position p;
-		p.start = Dice::GetRandomNum(BOARD_SIZE - 1, BOARD_SIZE - 10);
-		p.end = Dice::GetRandomNum(BOARD_SIZE - 1);
-
-		bElements[i].setPos(p);
-		if (p.start > p.end)
-		{
-			bElements[i].setType(0);
-		}
-		else
-		{
-			bElements[i].setType(1);
-		}
+		bElements[i].init(BOARD_SIZE);
 	}
 
 	//create board
 	Board board(BOARD_SIZE, bElements, NUM_OF_ELEMENTS, players, die, highestPIndex, NUM_OF_PLAYERS);
+	board.init(); // initialise the board
 	board.play(); // play the game
 
 	return 0;
