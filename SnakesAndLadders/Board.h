@@ -10,13 +10,14 @@ class Board
 {
 public:
 	Board(int, BoardElement[], int, Player[], Dice, int, int);
+
+	void init();
 	void play();
 private:
-	int playerStartIndex; //stores the index of the player to go first
 	int numOfPlayers; //stores the number of players
 	int boardSize; //stores the board size
 	int bElemCount; //stores the number of elements on the bard
-	Dice die;
+	Dice die; //Dice object
 	Player* players; //Player array
 	BoardElement* bElems; //Element array
 
@@ -24,7 +25,6 @@ private:
 
 	int pCounter; //used to determine which players turn it is
 
-	void initBoard();
 	void onElement(BoardElement, Player&, std::string&);
 	void saveToFile();
 	void displayBoard();

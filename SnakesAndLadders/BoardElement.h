@@ -2,6 +2,7 @@
 #define BOARDELEMENT_H
 
 #include "Includes.h"
+#include "Dice.h"
 
 //A struct used to store the position of board elements
 struct Position
@@ -14,6 +15,8 @@ class BoardElement
 {
 public:
 	BoardElement(int=0, int=0, int=0);
+
+	void init(int);
 
 	void setPos(Position);
 	Position getPos();

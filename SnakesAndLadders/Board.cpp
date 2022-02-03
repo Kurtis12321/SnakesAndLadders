@@ -12,16 +12,18 @@ Board::Board(int size, BoardElement elems[], int eCount, Player p[], Dice d, int
 	this->die = d;
 	this->pCounter = i;
 	this->numOfPlayers = numOfP;
-	initBoard();
 }
 
 //Method to initialise the board
-void Board::initBoard()
+//Add each sqaures number to a vector
+//if the square contains a snake/ladder add a negative number
+void Board::init()
 {	
 	//insert numbers from 1 to the size of the board into the boardVec
 	for (int i = 1; i <= this->boardSize; i++)
 	{
-		bool snake = false;
+		//used to determine if elem is a snake or ladder
+		bool snake = false; 
 		bool ladder = false;
 		
 		for (int j = 0; j < this->bElemCount; j++)
@@ -40,7 +42,7 @@ void Board::initBoard()
 			}
 		}
 
-		//check if the sqaure was a snake/ladder
+		//check if the sqaure was a snake/ladder or normal
 		if (snake)
 		{
 			this->boardVec.push_back(-1); //snake = -1
@@ -53,12 +55,12 @@ void Board::initBoard()
 		{
 			this->boardVec.push_back(i); //add to back of vector
 		}
-
 	}
 }
 
 //Play method
 //Method that plays the game
+//Rolls the dice and moves the player
 void Board::play()
 {
 	//create a new player to store the player who is playing
@@ -140,7 +142,7 @@ void Board::onElement(BoardElement bElem, Player &p, std::string &outStr)
 
 	p.setCurrentPos(pos.end); //set the position of the player to the end position of the element
 
-	outStr = p.getName() + " landed on a " + elemType + "(" + std::to_string(pos.start) + ")" + " and moves to sqaure " + std::to_string(pos.end);
+	outStr = p.getName() + " rolled a " + std::to_string(p.getNumRolled()) + " and landed on a " + elemType + "(" + std::to_string(pos.start) + ")" + " and moves to sqaure " + std::to_string(pos.end);
 }
 
 //Method to save the winner of the game to a file
