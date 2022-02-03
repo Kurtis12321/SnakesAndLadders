@@ -1,1 +1,1 @@
-p2 won the game in 17 moves!
+p1 won the game in 10 moves!

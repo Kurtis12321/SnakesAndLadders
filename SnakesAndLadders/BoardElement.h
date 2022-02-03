@@ -20,6 +20,7 @@ public:
 
 	void setType(int);
 	std::string getType();
+	int getNumType();
 private:
 	Position pos;
 	int elemType;
